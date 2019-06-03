@@ -15,7 +15,7 @@ synth_design -part xc7a100tcsg324-1 -top system
 ```
 in order to update the target device to the FPGA in the Nexys 4 DDR board.
 
-Then update ```scripts/vivado/synth_system.xcd```. Use
+Then update ```scripts/vivado/synth_system.xdc```. Use
 
 ```
 # XDC File for Nexys 4 DDR Board
@@ -54,5 +54,7 @@ set_property IOSTANDARD LVCMOS33 [get_ports {out_byte_en}]
 Note this is basically the same file, what has changed are a few ports that in the xc7a100tcsg324-1 device are disabled(reserved for ground pins or nonexistent), you might want to rearrange the pins.
 
 Now in vivado go to Tools>Run Tcl Script..., make sure the Tcl Console working directory is in ```scripts/vivado```.
+
+(Hint: use `cd` and `pwd` tcl commands)
 
 A file ```scripts/vivado/synth_system.bit``` should have been created, use this to program your device.
